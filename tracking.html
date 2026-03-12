@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Track Shipment — Sendme Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #0d1117; color: #e8f0f5; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #f4720b; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes ring { 0%,100%{box-shadow:0 0 0 0 rgba(244,114,11,0.3)} 50%{box-shadow:0 0 0 8px rgba(244,114,11,0)} }
+    .blink-dot { animation: blink 1.5s infinite; }
+    .ring-dot { animation: ring 2s infinite; }
+    .nav-link:hover { color: #f4720b !important; border-color: rgba(244,114,11,0.3) !important; }
+    .btn-primary:hover { background: transparent !important; color: #f4720b !important; }
+    .footer-link:hover { color: #e8f0f5 !important; }
+    .track-input:focus { border-color: #f4720b !important; outline: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav style="position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; height:72px; background:rgba(6,8,9,0.95); backdrop-filter:blur(14px); border-bottom:1px solid #1e2a35;">
+  <a href="../index.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" width="150" height="40">
+      <defs><linearGradient id="aG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f4720b"/><stop offset="100%" style="stop-color:#e05500"/></linearGradient></defs>
+      <rect x="2" y="12" width="26" height="20" rx="2" fill="#1e2530" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="2,12 28,12 34,6 8,6" fill="#2a3545" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="28,12 34,6 34,26 28,32" fill="#141b24" stroke="#3a4555" stroke-width="1"/>
+      <rect x="2" y="19" width="26" height="2.5" fill="#f4720b" opacity="0.7" rx="1"/>
+      <rect x="12" y="12" width="2.5" height="20" fill="#f4720b" opacity="0.7" rx="1"/>
+      <polygon points="38,14 50,19 38,24" fill="url(#aG)"/>
+      <line x1="32" y1="15.5" x2="38" y2="15.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <line x1="30" y1="19" x2="38" y2="19" stroke="#f4720b" stroke-width="1.5" opacity="0.7"/>
+      <line x1="32" y1="22.5" x2="38" y2="22.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <text x="58" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#e8f0f5">SEND</text>
+      <text x="118" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#f4720b">ME</text>
+      <text x="59" y="40" font-family="'Barlow Condensed',Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="4" fill="#5a7080">LOGISTICS</text>
+      <line x1="58" y1="33" x2="162" y2="33" stroke="#1e2a35" stroke-width="0.8"/>
+    </svg>
+  </a>
+  <ul style="display:flex; align-items:center; gap:2px; list-style:none;">
+    <li><a href="../index.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#5a7080; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Home</a></li>
+    <li><a href="services.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#5a7080; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Services</a></li>
+    <li><a href="tracking.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#f4720b; border:1px solid rgba(244,114,11,0.3); border-radius:4px; transition:all 0.25s;">Track Shipment</a></li>
+    <li><a href="contact.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#5a7080; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Contact</a></li>
+    <li><a href="contact.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; background:#f4720b; color:#fff; padding:9px 22px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s; margin-left:8px;">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<div style="padding:150px 5vw 70px; background:radial-gradient(ellipse at 20% 50%,rgba(244,114,11,0.05) 0%,transparent 60%),#060809; border-bottom:1px solid #1e2a35;">
+  <div style="display:flex; align-items:center; gap:8px; font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#5a7080; margin-bottom:24px;">
+    <a href="../index.html" style="color:#f4720b; text-decoration:none;">Home</a> <span style="color:#1e2a35;">/</span> Track Shipment
+  </div>
+  <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,6vw,5rem); letter-spacing:1px;">TRACK YOUR <span style="color:#f4720b;">SHIPMENT</span></h1>
+  <p style="margin-top:16px; color:#5a7080; font-size:1rem; max-width:500px; line-height:1.8;">Enter your tracking number for live updates on your cargo's location and status.</p>
+</div>
+
+<!-- ═══ TRACK SECTION ═══ -->
+<section style="padding:70px 5vw;">
+
+  <!-- Track hero card -->
+  <div style="background:#131920; border:1px solid #1e2a35; border-radius:6px; padding:52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-bottom:40px; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-40px; right:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(244,114,11,0.08) 0%,transparent 70%);"></div>
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:2px; color:#f4720b; text-transform:uppercase; margin-bottom:12px;">// Sendme Live Tracker</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:1px; margin-bottom:10px;">REAL-TIME CARGO VISIBILITY</h2>
+      <p style="color:#5a7080; font-size:0.95rem; line-height:1.7;">Our tracking system provides live updates every 15 minutes, with alerts for customs clearance, port arrivals, and delivery confirmation.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; position:relative; z-index:1;">
+      <div>
+        <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#5a7080; margin-bottom:8px;">Tracking / Reference Number</label>
+        <input id="trackInput" class="track-input" type="text" placeholder="e.g. SMG-2026-4892761" style="width:100%; background:#0d1117; border:1px solid #1e2a35; color:#e8f0f5; padding:14px 18px; font-family:'JetBrains Mono',monospace; font-size:0.9rem; border-radius:4px; transition:border-color 0.25s;"/>
+      </div>
+      <div>
+        <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#5a7080; margin-bottom:8px;">Shipper Postal Code (Optional)</label>
+        <input class="track-input" type="text" placeholder="e.g. 10001" style="width:100%; background:#0d1117; border:1px solid #1e2a35; color:#e8f0f5; padding:14px 18px; font-family:'JetBrains Mono',monospace; font-size:0.9rem; border-radius:4px; transition:border-color 0.25s;"/>
+      </div>
+      <button onclick="trackShipment()" style="background:#f4720b; color:#fff; border:none; padding:15px 32px; cursor:pointer; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:4px; transition:background 0.25s; display:flex; align-items:center; gap:10px; justify-content:center;">
+        🔍 Track Shipment
+      </button>
+    </div>
+  </div>
+
+  <!-- Result Panel -->
+  <div id="resultPanel" style="background:#131920; border:1px solid #1e2a35; border-radius:6px; overflow:hidden; display:none;">
+    <div style="background:#060809; padding:24px 36px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #1e2a35; flex-wrap:wrap; gap:16px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:1.1rem; color:#e8f0f5;">Tracking: <span style="color:#f4720b;">SMG-2026-4892761</span></div>
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.2); color:#00e676; padding:6px 16px; border-radius:20px; font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:1px;">
+        <span class="blink-dot" style="display:inline-block; width:7px; height:7px; background:#00e676; border-radius:50%;"></span> In Transit
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid #1e2a35;">
+      <div style="padding:20px 28px; border-right:1px solid #1e2a35;"><div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:2px; color:#5a7080; text-transform:uppercase; margin-bottom:6px;">Origin</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1.05rem; font-weight:700;">Shanghai, CN</div></div>
+      <div style="padding:20px 28px; border-right:1px solid #1e2a35;"><div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:2px; color:#5a7080; text-transform:uppercase; margin-bottom:6px;">Destination</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1.05rem; font-weight:700;">Lagos, NG</div></div>
+      <div style="padding:20px 28px; border-right:1px solid #1e2a35;"><div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:2px; color:#5a7080; text-transform:uppercase; margin-bottom:6px;">Service</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1.05rem; font-weight:700;">Ocean FCL</div></div>
+      <div style="padding:20px 28px;"><div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:2px; color:#5a7080; text-transform:uppercase; margin-bottom:6px;">Est. Arrival</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1.05rem; font-weight:700;">Mar 18, 2026</div></div>
+    </div>
+    <div style="padding:36px;">
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#5a7080; margin-bottom:28px;">Shipment Timeline</h3>
+      <!-- Timeline items -->
+      <div style="display:flex; gap:20px; position:relative; padding-bottom:28px; border-left:1px solid #1e2a35; margin-left:16px; padding-left:36px;">
+        <div style="position:absolute; left:-16px; top:0; width:32px; height:32px; border-radius:50%; background:rgba(0,230,118,0.1); border:2px solid #00e676; color:#00e676; display:grid; place-items:center; font-size:12px;">✓</div>
+        <div><div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#5a7080; margin-bottom:4px;">Mar 01, 2026 · 08:32 UTC</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Shipment Picked Up</div><div style="font-size:0.82rem; color:#5a7080; margin-top:2px;">Sendme Warehouse, Pudong, Shanghai</div></div>
+      </div>
+      <div style="display:flex; gap:20px; position:relative; padding-bottom:28px; border-left:1px solid #1e2a35; margin-left:16px; padding-left:36px;">
+        <div style="position:absolute; left:-16px; top:0; width:32px; height:32px; border-radius:50%; background:rgba(0,230,118,0.1); border:2px solid #00e676; color:#00e676; display:grid; place-items:center; font-size:12px;">✓</div>
+        <div><div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#5a7080; margin-bottom:4px;">Mar 02, 2026 · 14:10 UTC</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Departed Origin Port</div><div style="font-size:0.82rem; color:#5a7080; margin-top:2px;">Port of Shanghai — Vessel: COSCO Pacific</div></div>
+      </div>
+      <div style="display:flex; gap:20px; position:relative; padding-bottom:28px; border-left:1px solid #1e2a35; margin-left:16px; padding-left:36px;">
+        <div style="position:absolute; left:-16px; top:0; width:32px; height:32px; border-radius:50%; background:rgba(0,230,118,0.1); border:2px solid #00e676; color:#00e676; display:grid; place-items:center; font-size:12px;">✓</div>
+        <div><div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#5a7080; margin-bottom:4px;">Mar 05, 2026 · 09:47 UTC</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Transshipment — Singapore</div><div style="font-size:0.82rem; color:#5a7080; margin-top:2px;">PSA Singapore Terminal, Berth 7</div></div>
+      </div>
+      <div style="display:flex; gap:20px; position:relative; padding-bottom:28px; border-left:1px solid #1e2a35; margin-left:16px; padding-left:36px;">
+        <div class="ring-dot" style="position:absolute; left:-16px; top:0; width:32px; height:32px; border-radius:50%; background:rgba(244,114,11,0.12); border:2px solid #f4720b; color:#f4720b; display:grid; place-items:center; font-size:12px;">▶</div>
+        <div><div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#5a7080; margin-bottom:4px;">Mar 07, 2026 · 03:15 UTC — NOW</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">At Sea — Indian Ocean</div><div style="font-size:0.82rem; color:#5a7080; margin-top:2px;">Position: 4.2°N, 72.8°E · Speed: 18 knots</div></div>
+      </div>
+      <div style="display:flex; gap:20px; position:relative; padding-bottom:28px; margin-left:16px; padding-left:36px;">
+        <div style="position:absolute; left:-16px; top:0; width:32px; height:32px; border-radius:50%; background:#1e2a35; border:2px solid #1e2a35; color:#5a7080; display:grid; place-items:center; font-size:12px;">○</div>
+        <div><div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#5a7080; margin-bottom:4px;">Expected Mar 18, 2026</div><div style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Delivery — Lagos, Nigeria</div><div style="font-size:0.82rem; color:#5a7080; margin-top:2px;">Apapa Port Terminal · Customs Clearance Required</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFO CARDS ═══ -->
+<div style="padding:0 5vw 80px;">
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <div style="background:#131920; border:1px solid #1e2a35; padding:32px; border-radius:4px; text-align:center;">
+      <div style="font-size:2rem; margin-bottom:14px;">📡</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:10px;">Live GPS Updates</h3>
+      <p style="font-size:0.88rem; color:#5a7080; line-height:1.7;">Cargo position refreshed every 15 minutes via satellite for ocean and air shipments.</p>
+    </div>
+    <div style="background:#131920; border:1px solid #1e2a35; padding:32px; border-radius:4px; text-align:center;">
+      <div style="font-size:2rem; margin-bottom:14px;">🔔</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:10px;">Instant Alerts</h3>
+      <p style="font-size:0.88rem; color:#5a7080; line-height:1.7;">SMS and email notifications for port arrivals, customs holds, and delivery confirmation.</p>
+    </div>
+    <div style="background:#131920; border:1px solid #1e2a35; padding:32px; border-radius:4px; text-align:center;">
+      <div style="font-size:2rem; margin-bottom:14px;">📄</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:10px;">Document Access</h3>
+      <p style="font-size:0.88rem; color:#5a7080; line-height:1.7;">Download bills of lading, commercial invoices, and packing lists from the portal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#060809; border-top:1px solid #1e2a35; padding:70px 5vw 30px;">
+  <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px;">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; color:#e8f0f5; margin-bottom:12px;">SEND<span style="color:#f4720b;">ME</span> LOGISTICS</div>
+      <p style="font-size:0.9rem; color:#5a7080; line-height:1.8; max-width:280px;">Moving cargo across the globe with precision, speed, and care since 2005.</p>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Services</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="services.html" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">Ocean Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="services.html" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">Air Freight</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Company</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">About Us</a></li>
+        <li style="margin-bottom:10px;"><a href="contact.html" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Support</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">FAQ</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#5a7080; font-size:0.9rem; transition:color 0.2s;">Claims</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:48px; padding-top:24px; border-top:1px solid #1e2a35; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <p style="font-size:0.8rem; color:#5a7080;">© 2026 Sendme Logistics. All rights reserved.</p>
+    <p style="font-size:0.8rem; color:#5a7080;">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+  function trackShipment() {
+    const val = document.getElementById('trackInput').value.trim();
+    const panel = document.getElementById('resultPanel');
+    if (val) {
+      panel.style.display = 'block';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      alert('Please enter a tracking number.');
+    }
+  }
+  document.getElementById('trackInput').addEventListener('keydown', e => { if (e.key === 'Enter') trackShipment(); });
+</script>
+</body>
+</html>

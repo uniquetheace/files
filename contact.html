@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Sendme Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #0a0a0a; color: #eef2f6; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111214; }
+    ::-webkit-scrollbar-thumb { background: #f4720b; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .bounce { animation: bounce 1.5s infinite; }
+    .nav-link:hover { color: #f4720b !important; border-color: rgba(244,114,11,0.3) !important; }
+    .btn-primary:hover { background: transparent !important; color: #f4720b !important; }
+    .footer-link:hover { color: #eef2f6 !important; }
+    .form-input:focus { border-color: #f4720b !important; outline: none; }
+    .submit-btn:hover { background: transparent !important; color: #f4720b !important; }
+    .map-pin { font-size: 3rem; animation: bounce 1.5s infinite; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav style="position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; height:72px; background:rgba(10,10,10,0.93); backdrop-filter:blur(14px); border-bottom:1px solid rgba(244,114,11,0.18);">
+  <a href="../index.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" width="150" height="40">
+      <defs><linearGradient id="aG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#f4720b"/><stop offset="100%" style="stop-color:#e05500"/></linearGradient></defs>
+      <rect x="2" y="12" width="26" height="20" rx="2" fill="#1e2530" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="2,12 28,12 34,6 8,6" fill="#2a3545" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="28,12 34,6 34,26 28,32" fill="#141b24" stroke="#3a4555" stroke-width="1"/>
+      <rect x="2" y="19" width="26" height="2.5" fill="#f4720b" opacity="0.7" rx="1"/>
+      <rect x="12" y="12" width="2.5" height="20" fill="#f4720b" opacity="0.7" rx="1"/>
+      <polygon points="38,14 50,19 38,24" fill="url(#aG)"/>
+      <line x1="32" y1="15.5" x2="38" y2="15.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <line x1="30" y1="19" x2="38" y2="19" stroke="#f4720b" stroke-width="1.5" opacity="0.7"/>
+      <line x1="32" y1="22.5" x2="38" y2="22.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <text x="58" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#eef2f6">SEND</text>
+      <text x="118" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#f4720b">ME</text>
+      <text x="59" y="40" font-family="'Barlow Condensed',Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="4" fill="#6a7a88">LOGISTICS</text>
+      <line x1="58" y1="33" x2="162" y2="33" stroke="#2a3040" stroke-width="0.8"/>
+    </svg>
+  </a>
+  <ul style="display:flex; align-items:center; gap:2px; list-style:none;">
+    <li><a href="../index.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#6a7a88; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Home</a></li>
+    <li><a href="services.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#6a7a88; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Services</a></li>
+    <li><a href="tracking.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#6a7a88; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Track Shipment</a></li>
+    <li><a href="contact.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#f4720b; border:1px solid rgba(244,114,11,0.3); border-radius:4px; transition:all 0.25s;">Contact</a></li>
+    <li><a href="#" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; background:#f4720b; color:#fff; padding:9px 22px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s; margin-left:8px;">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ PAGE HEADER ═══ -->
+<div style="padding:160px 5vw 80px; background:linear-gradient(120deg,rgba(244,114,11,0.04) 0%,transparent 40%),#111214; border-bottom:1px solid #222830;">
+  <div style="display:flex; align-items:center; gap:8px; font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:24px;">
+    <a href="../index.html" style="color:#f4720b; text-decoration:none;">Home</a> <span style="color:#222830;">/</span> Contact
+  </div>
+  <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,6vw,5.5rem); letter-spacing:1px; line-height:0.95;">GET IN<br><span style="color:#f4720b;">TOUCH</span></h1>
+  <p style="margin-top:20px; color:#6a7a88; font-size:1rem; max-width:480px; line-height:1.8;">Have a shipment in mind or need expert advice? Our team is ready to help.</p>
+</div>
+
+<!-- ═══ CONTACT MAIN ═══ -->
+<section style="padding:80px 5vw; display:grid; grid-template-columns:1fr 1.6fr; gap:60px; background:#0a0a0a;">
+
+  <!-- INFO SIDE -->
+  <div>
+    <p style="color:#6a7a88; font-size:0.95rem; line-height:1.8; margin-bottom:40px;">Whether a quick quote or a complex supply chain challenge — we're just a message away.</p>
+
+    <div style="display:flex; gap:18px; align-items:flex-start; padding:22px 0; border-top:1px solid #222830; border-bottom:1px solid #222830;">
+      <div style="flex:none; width:46px; height:46px; background:rgba(244,114,11,0.1); border:1px solid rgba(244,114,11,0.2); border-radius:4px; display:grid; place-items:center; font-size:18px;">📞</div>
+      <div><h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:4px;">Phone</h4><p style="font-size:0.95rem; color:#eef2f6;"><a href="tel:+18005553600" style="color:#f4720b; text-decoration:none;">+1 800 555 3600</a></p><p style="font-size:0.82rem; color:#6a7a88; margin-top:2px;">Mon–Fri: 6 AM – 10 PM EST</p></div>
+    </div>
+    <div style="display:flex; gap:18px; align-items:flex-start; padding:22px 0; border-bottom:1px solid #222830;">
+      <div style="flex:none; width:46px; height:46px; background:rgba(244,114,11,0.1); border:1px solid rgba(244,114,11,0.2); border-radius:4px; display:grid; place-items:center; font-size:18px;">✉️</div>
+      <div><h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:4px;">Email</h4><p style="font-size:0.95rem; color:#eef2f6;"><a href="mailto:hello@sendmelogistics.com" style="color:#f4720b; text-decoration:none;">hello@sendmelogistics.com</a></p><p style="font-size:0.82rem; color:#6a7a88; margin-top:2px;">Response within 2–4 hours</p></div>
+    </div>
+    <div style="display:flex; gap:18px; align-items:flex-start; padding:22px 0; border-bottom:1px solid #222830;">
+      <div style="flex:none; width:46px; height:46px; background:rgba(244,114,11,0.1); border:1px solid rgba(244,114,11,0.2); border-radius:4px; display:grid; place-items:center; font-size:18px;">💬</div>
+      <div><h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:4px;">Live Chat</h4><p style="font-size:0.95rem; color:#eef2f6;">Available 24/7 for urgent shipment queries</p><p style="font-size:0.82rem; color:#6a7a88; margin-top:2px;">Avg. response: &lt; 2 minutes</p></div>
+    </div>
+
+    <!-- Offices -->
+    <div style="margin-top:48px;">
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:24px; height:2px; background:#f4720b;"></span>Global Offices
+      </h3>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div style="background:#161a1d; border:1px solid #222830; padding:16px 20px; display:flex; align-items:center; gap:14px;"><span style="font-size:1.4rem;">🇺🇸</span><div><strong style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">New York — HQ</strong><span style="font-size:0.82rem; color:#6a7a88; display:block; margin-top:2px;">350 5th Ave, Suite 4200, NY 10118</span></div></div>
+        <div style="background:#161a1d; border:1px solid #222830; padding:16px 20px; display:flex; align-items:center; gap:14px;"><span style="font-size:1.4rem;">🇳🇬</span><div><strong style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Lagos</strong><span style="font-size:0.82rem; color:#6a7a88; display:block; margin-top:2px;">15 Broad Street, Marina, Lagos Island</span></div></div>
+        <div style="background:#161a1d; border:1px solid #222830; padding:16px 20px; display:flex; align-items:center; gap:14px;"><span style="font-size:1.4rem;">🇨🇳</span><div><strong style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Shanghai</strong><span style="font-size:0.82rem; color:#6a7a88; display:block; margin-top:2px;">300 Pudong Ave, Pudong New District</span></div></div>
+        <div style="background:#161a1d; border:1px solid #222830; padding:16px 20px; display:flex; align-items:center; gap:14px;"><span style="font-size:1.4rem;">🇩🇪</span><div><strong style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Hamburg</strong><span style="font-size:0.82rem; color:#6a7a88; display:block; margin-top:2px;">Speicherstadt 12, 20457 Hamburg</span></div></div>
+        <div style="background:#161a1d; border:1px solid #222830; padding:16px 20px; display:flex; align-items:center; gap:14px;"><span style="font-size:1.4rem;">🇸🇬</span><div><strong style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px;">Singapore</strong><span style="font-size:0.82rem; color:#6a7a88; display:block; margin-top:2px;">1 Harbourfront Ave, #08-01 Keppel Bay</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM SIDE -->
+  <div>
+    <div style="background:#161a1d; border:1px solid #222830; border-radius:6px; padding:48px; position:relative; overflow:hidden; border-top:4px solid #f4720b;">
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:1px; margin-bottom:6px;">REQUEST A QUOTE</h2>
+      <p style="color:#6a7a88; font-size:0.9rem; margin-bottom:36px;">Fill in the details and our team will respond with a tailored proposal.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">First Name *</label>
+          <input class="form-input" type="text" placeholder="John" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Last Name *</label>
+          <input class="form-input" type="text" placeholder="Doe" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Email *</label>
+          <input class="form-input" type="email" placeholder="john@company.com" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Phone</label>
+          <input class="form-input" type="tel" placeholder="+1 (555) 000-0000" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Freight Type *</label>
+        <select class="form-input" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; appearance:none; cursor:pointer;">
+          <option value="">Select type…</option>
+          <option>Ocean Freight — FCL</option>
+          <option>Ocean Freight — LCL</option>
+          <option>Air Freight — Express</option>
+          <option>Road Freight — FTL</option>
+          <option>Warehousing & Storage</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Origin</label>
+          <input class="form-input" type="text" placeholder="e.g. Shanghai, China" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Destination</label>
+          <input class="form-input" type="text" placeholder="e.g. Lagos, Nigeria" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s;"/>
+        </div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6a7a88; margin-bottom:8px;">Additional Details</label>
+        <textarea class="form-input" rows="4" placeholder="Tell us about your cargo, special requirements, urgency…" style="width:100%; background:#111214; border:1px solid #222830; color:#eef2f6; padding:13px 16px; border-radius:3px; font-family:'Barlow',sans-serif; font-size:0.9rem; transition:border-color 0.25s; resize:vertical;"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm(this)" style="width:100%; background:#f4720b; color:#fff; border:2px solid #f4720b; padding:16px 32px; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:3px; cursor:pointer; transition:all 0.25s; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px;">
+        📩 Send Request
+      </button>
+      <p style="margin-top:14px; font-size:0.8rem; color:#6a7a88; text-align:center; line-height:1.6;">🔒 Your information is kept confidential. We respond within 2–4 business hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAP SECTION ═══ -->
+<div style="padding:0 5vw 80px; background:#0a0a0a;">
+  <div style="height:340px; background:#161a1d; border:1px solid #222830; border-radius:4px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600&q=80" alt="World map" style="width:100%; height:100%; object-fit:cover; opacity:0.35;"/>
+    <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;">
+      <div class="map-pin">📍</div>
+      <p style="font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:600; letter-spacing:1px; color:#c8d5df;">180+ Countries · 500+ Ports · 5 Continents</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#161a1d; border-top:1px solid #222830; padding:70px 5vw 30px;">
+  <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px;">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; color:#eef2f6; margin-bottom:12px;">SEND<span style="color:#f4720b;">ME</span> LOGISTICS</div>
+      <p style="font-size:0.9rem; color:#6a7a88; line-height:1.8; max-width:280px;">Moving cargo across the globe with precision, speed, and care since 2005.</p>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Services</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="services.html" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">Ocean Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="services.html" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">Air Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="services.html" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">Warehousing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Company</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">About Us</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Support</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="tracking.html" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">Track Shipment</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#6a7a88; font-size:0.9rem; transition:color 0.2s;">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:48px; padding-top:24px; border-top:1px solid #222830; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <p style="font-size:0.8rem; color:#6a7a88;">© 2026 Sendme Logistics. All rights reserved.</p>
+    <p style="font-size:0.8rem; color:#6a7a88;">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+  function submitForm(btn) {
+    btn.textContent = '✅ Request Sent!';
+    btn.style.background = '#00c853'; btn.style.borderColor = '#00c853';
+    btn.disabled = true;
+    setTimeout(() => { btn.innerHTML = '📩 Send Request'; btn.style.background = '#f4720b'; btn.style.borderColor = '#f4720b'; btn.disabled = false; }, 4000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sendme Logistics — Global Freight Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ONLY global resets and keyframes — these CANNOT be inlined */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: #0a0a0a; color: #f5f7fa; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111214; }
+    ::-webkit-scrollbar-thumb { background: #f4720b; border-radius: 3px; }
+    @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    /* Hover states impossible inline — must use <style> */
+    .nav-link:hover { color: #f4720b !important; border-color: rgba(244,114,11,0.3) !important; }
+    .btn-primary:hover { background: transparent !important; color: #f4720b !important; }
+    .btn-outline:hover { border-color: #f4720b !important; color: #f4720b !important; }
+    .service-card:hover { border-color: rgba(244,114,11,0.4) !important; transform: translateY(-4px) !important; }
+    .service-card:hover .service-icon { background: #f4720b !important; }
+    .freight-card:hover img { transform: scale(1.07) !important; }
+    .freight-card:hover .fc-overlay { opacity: 1 !important; }
+    .footer-link:hover { color: #f5f7fa !important; }
+    .pulse-dot { animation: pulse 2s infinite; }
+    .hero-bg { animation: heroZoom 12s ease-out forwards; }
+    .hero-content { animation: fadeUp 1s 0.3s both; }
+    .stat-card-1 { animation: fadeUp 1s 0.6s both; }
+    .stat-card-2 { animation: fadeUp 1s 0.75s both; }
+    .stat-card-3 { animation: fadeUp 1s 0.9s both; }
+  </style>
+</head>
+<body style="background:#0a0a0a;">
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav style="
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5vw; height:72px;
+  background:rgba(10,10,10,0.92); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(244,114,11,0.2);
+">
+  <!-- LOGO (SVG inline) -->
+  <a href="index.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" width="160" height="44">
+      <defs>
+        <linearGradient id="aG" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#f4720b"/>
+          <stop offset="100%" style="stop-color:#e05500"/>
+        </linearGradient>
+      </defs>
+      <!-- Icon box -->
+      <rect x="2" y="12" width="26" height="20" rx="2" fill="#1e2530" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="2,12 28,12 34,6 8,6" fill="#2a3545" stroke="#3a4555" stroke-width="1"/>
+      <polygon points="28,12 34,6 34,26 28,32" fill="#141b24" stroke="#3a4555" stroke-width="1"/>
+      <rect x="2" y="19" width="26" height="2.5" fill="#f4720b" opacity="0.7" rx="1"/>
+      <rect x="12" y="12" width="2.5" height="20" fill="#f4720b" opacity="0.7" rx="1"/>
+      <!-- Arrow -->
+      <polygon points="38,14 50,19 38,24" fill="url(#aG)"/>
+      <line x1="32" y1="15.5" x2="38" y2="15.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <line x1="30" y1="19" x2="38" y2="19" stroke="#f4720b" stroke-width="1.5" opacity="0.7"/>
+      <line x1="32" y1="22.5" x2="38" y2="22.5" stroke="#f4720b" stroke-width="1.5" opacity="0.5"/>
+      <!-- Wordmark -->
+      <text x="58" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#f5f7fa">SEND</text>
+      <text x="118" y="28" font-family="'Bebas Neue',Arial Black,sans-serif" font-size="26" font-weight="900" letter-spacing="2" fill="#f4720b">ME</text>
+      <text x="59" y="40" font-family="'Barlow Condensed',Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="4" fill="#6a7a88">LOGISTICS</text>
+      <line x1="58" y1="33" x2="162" y2="33" stroke="#2a3040" stroke-width="0.8"/>
+    </svg>
+  </a>
+
+  <ul style="display:flex; align-items:center; gap:2px; list-style:none;">
+    <li><a href="index.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#f4720b; border:1px solid rgba(244,114,11,0.3); border-radius:4px; transition:all 0.25s;">Home</a></li>
+    <li><a href="pages/services.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#7a8490; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Services</a></li>
+    <li><a href="pages/tracking.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#7a8490; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Track Shipment</a></li>
+    <li><a href="pages/contact.html" class="nav-link" style="display:block; padding:8px 16px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; color:#7a8490; border:1px solid transparent; border-radius:4px; transition:all 0.25s;">Contact</a></li>
+    <li><a href="pages/contact.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; background:#f4720b; color:#fff; padding:9px 22px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s; margin-left:8px;">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section style="position:relative; height:100vh; min-height:680px; display:flex; align-items:center; overflow:hidden;">
+  <div class="hero-bg" style="
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(244,114,11,0.08) 0%,transparent 50%),linear-gradient(to bottom,rgba(10,10,10,0.5) 0%,rgba(10,10,10,0.85) 100%),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&q=80') center/cover no-repeat;
+    transform:scale(1.04);
+  "></div>
+  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);"></div>
+
+  <div class="hero-content" style="position:relative; z-index:2; max-width:760px; padding:0 5vw;">
+    <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.35); color:#f4720b; padding:6px 14px; border-radius:2px; font-family:'Barlow Condensed',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:28px;">
+      <span class="pulse-dot" style="display:inline-block; width:6px; height:6px; background:#f4720b; border-radius:50%;"></span>
+      Trusted Worldwide Since 2005
+    </div>
+    <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,8vw,7.5rem); line-height:0.95; letter-spacing:1px; color:#f5f7fa;">
+      MOVING THE<br><span style="color:#f4720b;">WORLD</span><br>FORWARD
+    </h1>
+    <p style="margin-top:24px; font-size:1.1rem; line-height:1.7; color:#d8dde3; max-width:520px; font-weight:300;">
+      Reliable freight solutions across air, ocean, road, and rail. Sendme delivers your cargo safely, on time, anywhere in the world.
+    </p>
+    <div style="margin-top:44px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <a href="pages/services.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px; background:#f4720b; color:#fff; padding:14px 32px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s;">Explore Services →</a>
+      <a href="pages/tracking.html" class="btn-outline" style="display:inline-flex; align-items:center; gap:10px; border:2px solid rgba(255,255,255,0.25); color:#f5f7fa; padding:14px 28px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; transition:all 0.25s;">📦 Track Shipment</a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div style="position:absolute; bottom:0; right:0; left:0; z-index:2; display:flex; justify-content:flex-end; padding:0 5vw 40px; gap:2px;">
+    <div class="stat-card-1" style="background:rgba(22,26,29,0.9); border:1px solid #2a2f35; border-top:3px solid #f4720b; padding:18px 28px;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:#f4720b; letter-spacing:1px;">180+</div>
+      <div style="font-size:0.75rem; color:#7a8490; text-transform:uppercase; letter-spacing:1.5px; margin-top:2px;">Countries Served</div>
+    </div>
+    <div class="stat-card-2" style="background:rgba(22,26,29,0.9); border:1px solid #2a2f35; border-top:3px solid #f4720b; padding:18px 28px;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:#f4720b; letter-spacing:1px;">2.4M</div>
+      <div style="font-size:0.75rem; color:#7a8490; text-transform:uppercase; letter-spacing:1.5px; margin-top:2px;">Shipments Annually</div>
+    </div>
+    <div class="stat-card-3" style="background:rgba(22,26,29,0.9); border:1px solid #2a2f35; border-top:3px solid #f4720b; padding:18px 28px;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:#f4720b; letter-spacing:1px;">99.2%</div>
+      <div style="font-size:0.75rem; color:#7a8490; text-transform:uppercase; letter-spacing:1.5px; margin-top:2px;">On-Time Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FREIGHT GALLERY ═══ -->
+<section style="padding:100px 5vw; background:#111214;">
+  <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#f4720b; margin-bottom:16px;">
+    <span style="display:inline-block; width:30px; height:2px; background:#f4720b;"></span>
+    Our Freight Operations
+  </div>
+  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.8rem); letter-spacing:1px; line-height:1.05; margin-bottom:52px;">EVERY MODE,<br>EVERY ROUTE</h2>
+
+  <div style="display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:280px 280px; gap:12px;">
+    <div class="freight-card" style="grid-column:span 5; grid-row:span 2; position:relative; overflow:hidden; border-radius:4px; cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80" alt="Ocean Freight" loading="lazy" style="width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;"/>
+      <div class="fc-overlay" style="position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); display:flex; align-items:flex-end; padding:22px; opacity:0; transition:opacity 0.3s;">
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#f5f7fa;">Ocean Freight</h3>
+          <span style="display:block; font-size:0.78rem; color:#f4720b; margin-top:3px; font-weight:600; letter-spacing:1.5px;">FCL • LCL</span>
+        </div>
+      </div>
+    </div>
+    <div class="freight-card" style="grid-column:span 4; position:relative; overflow:hidden; border-radius:4px; cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?w=800&q=80" alt="Air Freight" loading="lazy" style="width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;"/>
+      <div class="fc-overlay" style="position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); display:flex; align-items:flex-end; padding:22px; opacity:0; transition:opacity 0.3s;">
+        <div><h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; text-transform:uppercase; color:#f5f7fa;">Air Freight</h3><span style="display:block; font-size:0.78rem; color:#f4720b; margin-top:3px; font-weight:600; letter-spacing:1.5px;">Express • Standard</span></div>
+      </div>
+    </div>
+    <div class="freight-card" style="grid-column:span 3; position:relative; overflow:hidden; border-radius:4px; cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80" alt="Road Freight" loading="lazy" style="width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;"/>
+      <div class="fc-overlay" style="position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); display:flex; align-items:flex-end; padding:22px; opacity:0; transition:opacity 0.3s;">
+        <div><h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; text-transform:uppercase; color:#f5f7fa;">Road Freight</h3><span style="display:block; font-size:0.78rem; color:#f4720b; margin-top:3px; font-weight:600; letter-spacing:1.5px;">FTL • LTL</span></div>
+      </div>
+    </div>
+    <div class="freight-card" style="grid-column:span 3; position:relative; overflow:hidden; border-radius:4px; cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?w=600&q=80" alt="Rail Freight" loading="lazy" style="width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;"/>
+      <div class="fc-overlay" style="position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); display:flex; align-items:flex-end; padding:22px; opacity:0; transition:opacity 0.3s;">
+        <div><h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; text-transform:uppercase; color:#f5f7fa;">Rail Freight</h3><span style="display:block; font-size:0.78rem; color:#f4720b; margin-top:3px; font-weight:600; letter-spacing:1.5px;">Cross-Country</span></div>
+      </div>
+    </div>
+    <div class="freight-card" style="grid-column:span 4; position:relative; overflow:hidden; border-radius:4px; cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="Warehousing" loading="lazy" style="width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;"/>
+      <div class="fc-overlay" style="position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); display:flex; align-items:flex-end; padding:22px; opacity:0; transition:opacity 0.3s;">
+        <div><h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; font-weight:700; text-transform:uppercase; color:#f5f7fa;">Warehousing</h3><span style="display:block; font-size:0.78rem; color:#f4720b; margin-top:3px; font-weight:600; letter-spacing:1.5px;">Storage • Distribution</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section style="padding:100px 5vw; background:#0a0a0a;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:52px;">
+    <div>
+      <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#f4720b; margin-bottom:16px;">
+        <span style="display:inline-block; width:30px; height:2px; background:#f4720b;"></span>What We Do
+      </div>
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.8rem); letter-spacing:1px; line-height:1.05;">BUILT FOR<br>EVERY NEED</h2>
+    </div>
+    <p style="max-width:420px; color:#7a8490; line-height:1.8; font-size:1rem;">From single parcels to full container loads, our logistics network adapts to your exact requirements.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:2px;">
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">🌊</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Ocean Freight</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">FCL and LCL solutions for large volumes. Competitive rates to major ports across all continents.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">✈️</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Air Freight</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">Time-critical shipments handled with speed and precision. Door-to-door in 24–72 hours.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">🚛</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Road Freight</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">Reliable FTL and LTL trucking covering major trade corridors and last-mile delivery.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">🏭</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Warehousing</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">Modern warehouse facilities with real-time inventory management and 3PL capabilities.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">📋</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Customs Clearance</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">Expert brokers navigate complex regulations to ensure cargo clears borders without delays.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+    <a href="pages/services.html" class="service-card" style="background:#161a1d; border:1px solid #2a2f35; padding:36px 30px; position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:border-color 0.3s,transform 0.3s;">
+      <div class="service-icon" style="width:52px; height:52px; background:rgba(244,114,11,0.12); border:1px solid rgba(244,114,11,0.25); border-radius:4px; display:grid; place-items:center; font-size:22px; margin-bottom:24px; transition:background 0.3s;">🔒</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:0.5px; margin-bottom:12px;">Cargo Insurance</h3>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.75;">Comprehensive coverage options to protect your shipment's value throughout transit.</p>
+      <div style="display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#f4720b; margin-top:20px;">Learn More →</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ WHY SENDME ═══ -->
+<section style="padding:100px 5vw; background:#111214; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+  <div style="position:relative; border-radius:4px; overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=900&q=80" alt="Logistics team" style="width:100%; height:500px; object-fit:cover; display:block;"/>
+  </div>
+  <div>
+    <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#f4720b; margin-bottom:16px;">
+      <span style="display:inline-block; width:30px; height:2px; background:#f4720b;"></span>Why Choose Sendme
+    </div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,4vw,3.5rem); letter-spacing:1px; line-height:1.05;">THE SENDME<br>ADVANTAGE</h2>
+    <ul style="list-style:none; margin:32px 0;">
+      <li style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid #2a2f35;">
+        <div style="flex:none; width:36px; height:36px; background:#f4720b; color:#fff; display:grid; place-items:center; border-radius:2px; font-size:14px;">🌐</div>
+        <div><strong style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px; margin-bottom:4px;">Global Network</strong><p style="font-size:0.88rem; color:#7a8490; line-height:1.65;">Operations in 180+ countries with 500+ carrier partners and strategically located hubs on every continent.</p></div>
+      </li>
+      <li style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid #2a2f35;">
+        <div style="flex:none; width:36px; height:36px; background:#f4720b; color:#fff; display:grid; place-items:center; border-radius:2px; font-size:14px;">📡</div>
+        <div><strong style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px; margin-bottom:4px;">Live Shipment Tracking</strong><p style="font-size:0.88rem; color:#7a8490; line-height:1.65;">Real-time visibility into your cargo's location, status, and ETA via our advanced tracking platform.</p></div>
+      </li>
+      <li style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid #2a2f35;">
+        <div style="flex:none; width:36px; height:36px; background:#f4720b; color:#fff; display:grid; place-items:center; border-radius:2px; font-size:14px;">⚡</div>
+        <div><strong style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px; margin-bottom:4px;">Fast Turnaround</strong><p style="font-size:0.88rem; color:#7a8490; line-height:1.65;">Dedicated operations teams available 24/7 to ensure your shipments move without interruption.</p></div>
+      </li>
+      <li style="display:flex; gap:16px; align-items:flex-start; padding:18px 0;">
+        <div style="flex:none; width:36px; height:36px; background:#f4720b; color:#fff; display:grid; place-items:center; border-radius:2px; font-size:14px;">🏆</div>
+        <div><strong style="display:block; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.5px; margin-bottom:4px;">Industry-Certified</strong><p style="font-size:0.88rem; color:#7a8490; line-height:1.65;">ISO 9001:2015 certified, IATA accredited, and C-TPAT compliant for maximum supply chain security.</p></div>
+      </li>
+    </ul>
+    <a href="pages/contact.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px; background:#f4720b; color:#fff; padding:14px 32px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s;">Get a Free Quote →</a>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ═══ -->
+<section style="
+  position:relative; text-align:center; padding:120px 5vw;
+  background:linear-gradient(135deg,rgba(244,114,11,0.2) 0%,transparent 60%),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;
+">
+  <div style="position:absolute; inset:0; background:rgba(10,10,10,0.78);"></div>
+  <div style="position:relative; z-index:1;">
+    <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#f4720b; margin-bottom:16px; justify-content:center;">
+      <span style="display:inline-block; width:30px; height:2px; background:#f4720b;"></span>Ready to Ship?
+    </div>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,5rem); letter-spacing:1.5px; margin-bottom:16px;">SHIP SMARTER<br>WITH <span style="color:#f4720b;">SENDME</span></h2>
+    <p style="color:#d8dde3; font-size:1.1rem; max-width:540px; margin:0 auto 40px; line-height:1.7;">Join over 40,000 businesses that trust Sendme for their logistics. Get your customised quote in under 2 minutes.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="pages/contact.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px; background:#f4720b; color:#fff; padding:14px 32px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; border:2px solid #f4720b; transition:all 0.25s;">Request a Quote →</a>
+      <a href="pages/tracking.html" class="btn-outline" style="display:inline-flex; align-items:center; gap:10px; border:2px solid rgba(255,255,255,0.25); color:#f5f7fa; padding:14px 28px; border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; transition:all 0.25s;">Track a Shipment</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer style="background:#161a1d; border-top:1px solid #2a2f35; padding:70px 5vw 30px;">
+  <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px;">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; color:#f5f7fa; margin-bottom:12px;">SEND<span style="color:#f4720b;">ME</span> LOGISTICS</div>
+      <p style="font-size:0.9rem; color:#7a8490; line-height:1.8; max-width:280px;">Moving cargo across the globe with precision, speed, and care since 2005.</p>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Services</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="pages/services.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Ocean Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="pages/services.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Air Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="pages/services.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Road Freight</a></li>
+        <li style="margin-bottom:10px;"><a href="pages/services.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Warehousing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Company</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">About Us</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Careers</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Sustainability</a></li>
+        <li style="margin-bottom:10px;"><a href="pages/contact.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:#f4720b; margin-bottom:20px;">Support</h4>
+      <ul style="list-style:none;">
+        <li style="margin-bottom:10px;"><a href="pages/tracking.html" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Track Shipment</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">FAQ</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Claims</a></li>
+        <li style="margin-bottom:10px;"><a href="#" class="footer-link" style="text-decoration:none; color:#7a8490; font-size:0.9rem; transition:color 0.2s;">Insurance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:48px; padding-top:24px; border-top:1px solid #2a2f35; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <p style="font-size:0.8rem; color:#7a8490;">© 2026 Sendme Logistics. All rights reserved.</p>
+    <p style="font-size:0.8rem; color:#7a8490;">Privacy Policy · Terms of Service · Cookie Policy</p>
+  </div>
+</footer>
+
+</body>
+</html>
